@@ -1,8 +1,11 @@
 mod handler;
 mod models;
 mod processors;
-
+mod config;
+mod runner;
 use axum::routing::post;
+pub trait Process: Send + Sync {
+    async fn process(&self, request: &Request) -> Json<Response>; 
 
 use handler::execute;
 
